@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InsureDoc AI | Insurance Policy Extraction & Analysis</title>
+    <!-- Fallback fonts: Space Grotesk and Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css?v=1.0.3">
+</head>
+
+<body>
+    <!-- Top Nav -->
+    <nav class="top-nav">
+        <div class="nav-container">
+            <!-- Empty logo slot clearly marked, no AI logos or mascots -->
+            <div class="logo-slot" title="Logo Slot">
+                <img src="logo.png" alt="InsureDoc AI Logo" class="nav-logo-img" style="height: 24px; max-height: 24px; width: auto; display: block; object-fit: contain;">
+            </div>
+
+            <div class="nav-brand" style="cursor: pointer;" id="nav-brand-home">INSUREDOC AI</div>
+            <div class="nav-links">
+                <a href="#" class="nav-link active" id="nav-link-upload">Upload</a>
+                <a href="#" class="nav-link" id="nav-link-extractor">Dashboard</a>
+                <a href="#" class="nav-link" id="nav-link-apidocs">API Docs</a>
+                <button class="nav-cta-saas" id="nav-btn-getstarted">Get Started</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Error Banner -->
+        <div id="error-banner" class="error-banner hidden">
+            <div class="error-content">
+                <span class="error-icon">▲</span>
+                <span id="error-message">Error message goes here.</span>
+            </div>
+            <button id="close-error" class="btn-close">&times;</button>
+        </div>
+
+        <!-- Landing Page -->
+        <div id="app-landing">
+            <!-- Ambient Glowing spots -->
+            <div class="glow-spot glow-spot-1"></div>
+            <div class="glow-spot glow-spot-2"></div>
+            
+            <!-- Subtle floating holographic document background -->
+            <div class="hologram-wrapper">
+                <div class="hologram-document">
+                    <div class="hologram-header">
+                        <div class="hologram-logo"></div>
+                        <div class="hologram-title-line"></div>
+                        <div class="hologram-stamp"></div>
+                    </div>
+                    <div class="hologram-body">
+                        <div class="hologram-line long accent"></div>
+                        <div class="hologram-line medium"></div>
+                        <div class="hologram-line long"></div>
+                        <div class="hologram-line short accent"></div>
+                        <div class="hologram-line medium"></div>
+                        <div class="hologram-line long"></div>
+                        <div class="hologram-line short"></div>
+                    </div>
+                    <div class="hologram-seal">
+                        <div class="hologram-seal-line"></div>
+                        <div class="hologram-seal-line"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="landing-content-wrap">
+                <!-- Left Column: Hero Copy -->
+                <div class="landing-hero-col">
+                    <h1>Extract Insurance<br>Data in <span class="blue-glow">Seconds</span></h1>
+                    <p class="subtitle-saas">
+                        AI-powered policy analysis that converts complex insurance documents into structured, actionable insights instantly.
+                    </p>
+                    <div class="landing-hero-actions">
+                        <button class="btn-primary-saas" id="hero-btn-upload">Upload Policy</button>
+                        <button class="btn-secondary-saas" id="hero-btn-dashboard">View Dashboard</button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Layered Panels -->
+                <div class="landing-visual-col">
+                    <!-- AI Extraction Preview Panel (Layered Behind) -->
+                    <div class="glass-preview-saas">
+                        <div class="preview-title">Extraction engine v1.0</div>
+                        <div class="preview-rows">
+                            <div class="preview-row">
+                                <span class="preview-label">Policy Number</span>
+                                <div class="preview-block w-medium"></div>
+                            </div>
+                            <div class="preview-row">
+                                <span class="preview-label">Coverage Type</span>
+                                <div class="preview-block w-short blue-highlight"></div>
+                            </div>
+                            <div class="preview-row">
+                                <span class="preview-label">Premium Amount</span>
+                                <div class="preview-block w-long"></div>
+                            </div>
+                            <div class="preview-row">
+                                <span class="preview-label">Expiry Date</span>
+                                <div class="preview-block w-medium"></div>
+                            </div>
+                            <div class="preview-row">
+                                <span class="preview-label">Claim History</span>
+                                <div class="preview-block w-short"></div>
+                            </div>
+                        </div>
+                        <div class="preview-status">
+                            <span class="status-dot"></span>
+                            <span>AI Engine Ready</span>
+                        </div>
+                    </div>
+
+                    <!-- Central Glassmorphic Upload Card (Layered Foreground) -->
+                    <div class="glass-upload-saas">
+                        <div class="card-info">
+                            <p class="label-uppercase" style="color: var(--primary); font-size: 10px; letter-spacing: 2px;">DEPOSIT PROTOCOL</p>
+                            <h3 style="font-size: 20px; font-weight: 700; margin-top: 4px; color: var(--text-white);">SECURE UPLOAD</h3>
+                        </div>
+                        
+                        <div id="landing-drop-zone" class="drop-zone">
+                            <input type="file" id="landing-file-input" class="file-input" accept="application/pdf, image/png, image/jpeg, image/jpg">
+                            <div class="drop-zone-content">
+                                <span class="upload-icon" style="color: var(--primary); font-size: 40px; margin-bottom: 8px;">⤒</span>
+                                <p class="label-uppercase" style="font-size: 11px;">Drag & Drop Insurance Policy</p>
+                                <p class="caption" style="margin-top: 4px; color: var(--text-gray);">PDF &bull; PNG &bull; JPG &bull; Maximum 10 MB</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics Section -->
+            <div class="stats-section-saas">
+                <div class="stat-card-saas">
+                    <span class="stat-value-saas">10,000+</span>
+                    <span class="stat-label-saas">Documents Processed</span>
+                </div>
+                <div class="stat-card-saas">
+                    <span class="stat-value-saas">98.7%</span>
+                    <span class="stat-label-saas">Extraction Accuracy</span>
+                </div>
+                <div class="stat-card-saas">
+                    <span class="stat-value-saas">&lt;3 sec</span>
+                    <span class="stat-label-saas">Average Processing Time</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Workspace (Hidden on Load) -->
+        <div id="app-workspace" class="hidden">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <h1 class="display-xl">ANALYSIS WORKSPACE</h1>
+                <p class="subtitle">Extract structured policy details, track premiums, and identify exclusions in seconds with advanced AI models.</p>
+            </section>
+
+            <div class="workspace-grid">
+                <!-- Left: Upload Panel -->
+                <div class="control-panel">
+                    <!-- Upload Panel -->
+                    <div class="card upload-card">
+                        <div class="card-header">
+                            <h2 class="title-lg">UPLOAD POLICY DOCUMENT</h2>
+                        </div>
+                        <div class="card-body">
+                            <div id="drop-zone" class="drop-zone">
+                                <input type="file" id="file-input" class="file-input"
+                                    accept="application/pdf, image/png, image/jpeg, image/jpg">
+                                <div class="drop-zone-content">
+                                    <span class="upload-icon">⤒</span>
+                                    <p class="label-uppercase">DRAG & DROP FILE HERE</p>
+                                    <p class="body-sm text-muted">OR CLICK TO BROWSE</p>
+                                    <p class="caption">SUPPORTS PDF, PNG, JPG (MAX 10MB)</p>
+                                </div>
+                            </div>
+                            <div id="selected-file-container" class="selected-file-container hidden">
+                                <span class="file-info-label label-uppercase">SELECTED FILE:</span>
+                                <span id="selected-file-name" class="body-strong">policy_document.pdf</span>
+                                <button id="clear-file" class="text-link">REMOVE &rarr;</button>
+                            </div>
+                            <button id="btn-process" class="button-primary" disabled>ANALYZE POLICY</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Results Dashboard & Loading -->
+                <div class="display-panel">
+                    <!-- Idle State -->
+                    <div id="state-idle" class="empty-state">
+                        <div class="empty-state-content">
+                            <div class="empty-state-graphic">
+                                <div class="empty-box"></div>
+                            </div>
+                            <h3 class="title-md">NO DOCUMENT ANALYZED</h3>
+                            <p class="body-md">Upload an insurance PDF or image to begin extraction and AI analysis.</p>
+                        </div>
+                    </div>
+
+                    <!-- Loading State -->
+                    <div id="state-loading" class="loading-state hidden">
+                        <div class="loader-container">
+                            <div class="spinning-loader"></div>
+                            <h3 class="label-uppercase letterspaced">PROCESSING PIPELINE RUNNING</h3>
+                            <div class="progress-steps">
+                                <div class="step" id="step-extract"><span class="bullet"></span> TEXT EXTRACTION</div>
+                                <div class="step" id="step-spacy"><span class="bullet"></span> spaCy ENTITY TAGGING
+                                </div>
+                                <div class="step" id="step-ai"><span class="bullet"></span> AI AGENT EXTRACTION</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Results State -->
+                    <!-- Results State -->
+                    <div id="state-results" class="results-container hidden">
+                        <!-- Plain Language Summary (Top) -->
+                        <section class="results-section">
+                            <h3 class="label-uppercase divider-after">PLAIN-LANGUAGE SUMMARY</h3>
+                            <div class="summary-box">
+                                <div id="summary-content-wrapper" class="summary-content-wrapper">
+                                    <div id="result-summary" class="body-strong font-light">
+                                        Summarizing...
+                                    </div>
+                                </div>
+                                <button id="btn-toggle-summary" class="text-link" style="margin-top: 12px; display: none;">READ FULL SUMMARY &darr;</button>
+                            </div>
+                        </section>
+
+                        <!-- Key Policy Specs (spec-cell grid) -->
+                        <section class="results-section">
+                            <h3 class="label-uppercase divider-after">STRUCTURED POLICY DETAILS</h3>
+                            <div class="spec-grid">
+                                <div class="spec-cell">
+                                    <span class="spec-label label-uppercase">POLICY TYPE</span>
+                                    <span id="result-policy-type" class="spec-value">N/A</span>
+                                </div>
+                                <div class="spec-cell">
+                                    <span class="spec-label label-uppercase">INSURED PARTY</span>
+                                    <span id="result-insured-party" class="spec-value">N/A</span>
+                                </div>
+                                <div class="spec-cell">
+                                    <span class="spec-label label-uppercase">COVERAGE AMOUNT</span>
+                                    <span id="result-coverage" class="spec-value">N/A</span>
+                                </div>
+                                <div class="spec-cell">
+                                    <span class="spec-label label-uppercase">PREMIUM</span>
+                                    <span id="result-premium" class="spec-value">N/A</span>
+                                </div>
+                                <div class="spec-cell">
+                                    <span class="spec-label label-uppercase">EFFECTIVE DATE</span>
+                                    <span id="result-effective" class="spec-value">N/A</span>
+                                </div>
+                                <div class="spec-cell">
+                                    <span class="spec-label label-uppercase">EXPIRY DATE</span>
+                                    <span id="result-expiry" class="spec-value">N/A</span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Exclusions & Risks -->
+                        <section class="results-section">
+                            <div class="exclusions-risks-grid">
+                                <!-- Key Exclusions Card -->
+                                <div class="exclusions-card-wrapper">
+                                    <h3 class="label-uppercase divider-after">KEY EXCLUSIONS & LIMITATIONS</h3>
+                                    <div class="exclusions-container">
+                                        <ul id="result-exclusions" class="exclusions-list">
+                                            <!-- exclusions will be dynamically rendered here -->
+                                        </ul>
+                                        <div id="no-exclusions-msg" class="body-sm text-muted hidden">
+                                            No key exclusions identified in the policy.
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Risk Factors Card -->
+                                <div class="risks-card-wrapper">
+                                    <h3 class="label-uppercase divider-after">RISK FACTORS</h3>
+                                    <div class="risks-container">
+                                        <ul id="result-risks" class="risks-list">
+                                            <!-- risk factors will be dynamically rendered here -->
+                                        </ul>
+                                        <div id="no-risks-msg" class="body-sm text-muted hidden">
+                                            No specific risk factors identified in the policy.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Futuristic AI Chat (Bottom) -->
+                        <section class="results-section">
+                            <h3 class="label-uppercase divider-after">AI COGNITIVE CHAT</h3>
+                            <div class="chat-card futuristic-chat">
+                                <div class="chat-header futuristic-chat-header">
+                                    <div class="ai-status">
+                                        <span class="pulse-dot"></span>
+                                        <span class="status-text label-uppercase">NEURAL Q&A LINK ACTIVE</span>
+                                    </div>
+                                    <p class="caption">Direct query access to policy neural model</p>
+                                </div>
+                                <div id="chat-messages" class="chat-messages futuristic-chat-messages">
+                                    <div class="chat-message system">
+                                        Welcome to InsureDoc AI Cognitive Chat. Ask any question about the uploaded document.
+                                    </div>
+                                </div>
+                                <div class="chat-input-area futuristic-chat-input-area">
+                                    <input type="text" id="chat-input-field" class="chat-input futuristic-chat-input" placeholder="Enter query for policy neural network..." autocomplete="off">
+                                    <button id="chat-send-btn" class="chat-send-btn futuristic-chat-send-btn">SEND QUERY</button>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p class="body-sm text-muted">&copy; 2026 INSUREDOC AI. ALL RIGHTS RESERVED.</p>
+        <p class="caption">RUNNING LOCALLY.</p>
+    </footer>
+
+    <!-- API Docs Modal -->
+    <div id="api-modal" class="modal-overlay hidden">
+        <div class="modal-card-saas">
+            <div class="modal-header-saas">
+                <h3 class="title-md" style="color: var(--text-white);">API DOCUMENTATION</h3>
+                <button id="close-api-modal" class="btn-close">&times;</button>
+            </div>
+            <div class="modal-body-saas">
+                <p class="body-sm" style="color: var(--text-gray); margin-bottom: 16px;">
+                    Integrate InsureDoc AI into your own systems with our simple HTTP REST API.
+                </p>
+                <div class="api-code-block">
+                    <span class="api-method">POST</span> <span class="api-url">/api/v1/extract</span>
+                </div>
+                <pre class="api-payload"><code>{
+  "document": "base64_encoded_file...",
+  "options": {
+    "ocr_engine": "premium",
+    "schema": "insurance_policy"
+  }
+}</code></pre>
+                <button id="btn-modal-close" class="button-primary" style="margin-top: 16px;">CLOSE</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js?v=1.0.3"></script>
+</body>
+
+</html>
